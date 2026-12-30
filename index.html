@@ -17,6 +17,7 @@
 <meta property="og:title" content="请在这时打开">
 <meta property="og:description" content="选择今天的心情，拆开一封来自 TA 的信。">
 <meta property="og:image" content="icons/icon-512.png">
+<link rel="preload" href="letters.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -45,11 +46,11 @@
   <section id="home" class="screen active" aria-labelledby="home-title">
     <header class="header">
       <h1 class="logo" id="home-title">请在这时打开</h1>
-      <button class="names" id="edit-names-btn" type="button" aria-label="修改名字">
+      <button class="names" id="edit-names-btn" type="button" title="修改名字">
         <span id="user-name-display">你</span>
         <span class="dot" aria-hidden="true">·</span>
         <span id="ta-name-display">TA</span>
-        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-pen"/></svg>
+        <svg class="ico ico-sm" aria-hidden="true"><use href="#i-pen"/></svg><span class="sr-only">（修改名字）</span>
       </button>
     </header>
 
@@ -241,6 +242,6 @@
   <button class="toast-action" id="toast-action" type="button" hidden></button>
 </div>
 
-<script src="app.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

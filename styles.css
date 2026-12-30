@@ -112,7 +112,7 @@ main:focus { outline: none; }
   border-radius: 999px;
   padding: 7px 12px 7px 14px;
   max-width: 60%;
-  min-height: 36px;
+  min-height: 44px;
 }
 .names span:not(.dot) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 6em; }
 .names .dot { margin: 0 6px; color: var(--rose); }
@@ -448,7 +448,7 @@ body.on-letter .bottom-nav { display: none; }
 .tabs { display: flex; gap: 8px; padding: 2px 20px 12px; }
 .tab {
   display: inline-flex; align-items: center; gap: 5px;
-  min-height: 36px; padding: 6px 14px;
+  min-height: 44px; padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: transparent;

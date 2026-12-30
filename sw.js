@@ -1,7 +1,7 @@
 /* 请在这时打开 · Service Worker
  * 修改任何文件后，把 CACHE_VERSION 加一，用户下次打开就会收到「新版本」提示。
  */
-const CACHE_VERSION = 'v1.3.0';
+const CACHE_VERSION = 'v1.4.0';
 const CACHE_NAME = `please-open-now-${CACHE_VERSION}`;
 const APP_SHELL = [
   './',
@@ -34,14 +34,17 @@ self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
-async function networkFirst(request, fallbackUrl) {
+async function networkFirst(request, fallbackUrl, timeoutMs = 2500) {
   const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(fallbackUrl || request, { ignoreSearch: true });
   try {
-    const res = await fetch(request);
+    const controller = new AbortController();
+    const timer = cached ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const res = await fetch(request, { signal: controller.signal });
+    if (timer) clearTimeout(timer);
     if (res && res.ok) cache.put(fallbackUrl || request, res.clone());
     return res;
   } catch (err) {
-    const cached = await cache.match(fallbackUrl || request, { ignoreSearch: true });
     if (cached) return cached;
     throw err;
   }
